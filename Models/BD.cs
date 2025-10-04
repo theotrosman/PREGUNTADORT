@@ -5,7 +5,7 @@ using System.Linq;
 
 public static class BD
 {
-    private static string _connectionString = @"Server=localhost; DataBase=TP_08_ PreguntadOrt; Integrated Security=True; TrustServerCertificate=True;";
+    private static string _connectionString = @"Server=localhost; DataBase=TP_08_PreguntadOrt; Integrated Security=True; TrustServerCertificate=True;";
 
     public static SqlConnection ObtenerConexion()
     {
