@@ -1,29 +1,34 @@
 @{
-    ViewData["Title"] = "Respuesta";
+    ViewData["Title"] = "Resultado";
     bool correcta = (ViewBag.Correcta as bool?) ?? false;
 }
 
-<div class="fade-in">
-    <div class="game-header">
-        <div class="pill">Usuario: @Juego.Username</div>
-        <div class="pill score">Puntaje: @Juego.PuntajeActual</div>
+<section class="fade-in" style="text-align: center;">
+    <div style="display: flex; justify-content: center; gap: 20px; margin-bottom: 24px;">
+        <div class="pill">👤 @Juego.Username</div>
+        <div class="pill" style="background: linear-gradient(135deg, rgba(0,214,143,.15), rgba(78,205,196,.1)); border-color: var(--primary);">
+            ⭐ @Juego.PuntajeActual pts
+        </div>
     </div>
-    <h1 class="title">PreguntadORT</h1>
-</div>
 
-<div class="card fade-in" style="margin-top: 12px; text-align: center;">
-    @if (correcta)
-    {
-        <h2 style="color: var(--success);">¡Respuesta correcta! 🎉</h2>
-    }
-    else
-    {
-        <h2 style="color: var(--danger);">Respuesta incorrecta.</h2>
-    }
-</div>
+    <div class="card pop" style="max-width: 450px; margin: 0 auto; padding: 40px;">
+        @if (correcta)
+        {
+            <div style="font-size: 4rem; margin-bottom: 12px;">✅</div>
+            <h2 style="color: var(--success); margin: 0 0 8px;">¡Excelente!</h2>
+            <p style="color: var(--muted);">Respuesta correcta, sumaste 10 puntos</p>
+        }
+        else
+        {
+            <div style="font-size: 4rem; margin-bottom: 12px;">❌</div>
+            <h2 style="color: var(--danger); margin: 0 0 8px;">Incorrecto</h2>
+            <p style="color: var(--muted);">No te preocupes, seguí intentando</p>
+        }
+    </div>
 
-<div style="margin-top: 16px;">
-    <a asp-action="Jugar" asp-controller="Home" class="btn btn-primary">Siguiente pregunta</a>
- </div>
-
-
+    <div style="margin-top: 28px;">
+        <a asp-action="Jugar" asp-controller="Home" class="btn btn-primary" style="padding: 14px 32px;">
+            Continuar →
+        </a>
+    </div>
+</section>

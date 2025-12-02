@@ -1,32 +1,40 @@
 @{
-    ViewData["Title"] = "Juego";
+    ViewData["Title"] = "Desafío";
     var pregunta = ViewBag.Pregunta as Pregunta;
     var respuestas = ViewBag.Respuestas as List<Respuesta>;
 }
 
-<div data-view="juego" class="fade-in">
-    <div class="game-header">
-        <div class="pill">Usuario: @Juego.Username</div>
-        <div class="pill score">Puntaje: @Juego.PuntajeActual</div>
+<section class="fade-in">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px;">
+        <div class="pill" style="background: linear-gradient(135deg, var(--surface), var(--surface-2));">
+            👤 @Juego.Username
+        </div>
+        <div style="text-align: center;">
+            <span style="color: var(--muted); font-size: 0.85rem;">Pregunta</span>
+            <p style="font-size: 1.4rem; font-weight: 700; color: var(--primary); margin: 0;">@(@Juego.ContadorNroPreguntaActual + 1) / @Juego.ListaPreguntas.Count</p>
+        </div>
+        <div class="pill" style="background: linear-gradient(135deg, rgba(0,214,143,.15), rgba(78,205,196,.1)); border-color: var(--primary);">
+            ⭐ @Juego.PuntajeActual pts
+        </div>
     </div>
-    <h1 class="title">PreguntadORT</h1>
-    <p class="subtitle">Pregunta @(@Juego.ContadorNroPreguntaActual + 1) de @Juego.ListaPreguntas.Count</p>
-</div>
+</section>
 
 @if (pregunta != null)
 {
-    <div class="card question-card fade-in">
-        <p class="question-text">@pregunta.Enunciado</p>
+    <div class="card fade-in" style="margin-bottom: 20px;">
+        <p style="font-size: clamp(18px, 2.5vw, 24px); font-weight: 600; line-height: 1.5; margin: 0; text-align: center;">
+            @pregunta.Enunciado
+        </p>
 
         @if (!string.IsNullOrEmpty(pregunta.Foto))
         {
-            <div class="question-media">
-                <img src="@pregunta.Foto" alt="Imagen de la pregunta" />
+            <div style="margin-top: 16px; border-radius: 12px; overflow: hidden; border: 2px solid rgba(0,214,143,.2);">
+                <img src="@pregunta.Foto" alt="Imagen" style="width: 100%; display: block;" />
             </div>
         }
     </div>
 
-    <form asp-action="VerificarRespuesta" asp-controller="Home" method="post" class="fade-in" style="margin-top: 12px;">
+    <form asp-action="VerificarRespuesta" asp-controller="Home" method="post" class="fade-in">
         <input type="hidden" name="idPregunta" value="@pregunta.IDPregunta" />
 
         <div class="answers-grid">
@@ -34,7 +42,9 @@
             {
                 var r = respuestas[i];
                 var colorClass = i == 0 ? "green" : i == 1 ? "blue" : i == 2 ? "pink" : "yellow";
+                var letra = i == 0 ? "A" : i == 1 ? "B" : i == 2 ? "C" : "D";
                 <button class="answer @colorClass" type="submit" name="idRespuesta" value="@r.ID">
+                    <span style="position: absolute; top: 8px; left: 12px; font-size: 0.8rem; opacity: 0.7;">@letra</span>
                     @if (!string.IsNullOrEmpty(r.Texto))
                     {
                         @r.Texto
@@ -42,7 +52,7 @@
                     @if (!string.IsNullOrEmpty(r.Foto))
                     {
                         <br />
-                        <img src="@r.Foto" alt="Imagen de la respuesta" style="max-width:200px; border-radius: 8px; margin-top: 6px;" />
+                        <img src="@r.Foto" alt="Opción" style="max-width: 180px; border-radius: 8px; margin-top: 8px;" />
                     }
                 </button>
             }
@@ -51,5 +61,7 @@
 }
 else
 {
-    <h2>No hay más preguntas</h2>
+    <div class="card" style="text-align: center;">
+        <h2 style="color: var(--muted);">No hay más preguntas disponibles</h2>
+    </div>
 }

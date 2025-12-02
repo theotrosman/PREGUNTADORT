@@ -1,36 +1,54 @@
 @model List<HighScore>
 @{
-    ViewData["Title"] = "Mejores Puntajes";
+    ViewData["Title"] = "Ranking Global";
 }
 
-<div data-view="highscores" class="fade-in">
-    <h1 class="title">Mejores Puntajes</h1>
+<section class="fade-in">
+    <div style="text-align: center; margin-bottom: 24px;">
+        <div style="font-size: 2.5rem; margin-bottom: 4px;">🏅</div>
+        <h1 class="title">Ranking Global</h1>
+        <p class="subtitle">Los mejores jugadores de todos los tiempos</p>
+    </div>
 
     @if (Model == null || Model.Count == 0)
     {
-        <p class="subtitle">Aún no hay puntajes registrados.</p>
+        <div class="card" style="text-align: center; padding: 40px;">
+            <div style="font-size: 3rem; margin-bottom: 12px;">📭</div>
+            <p style="color: var(--muted); margin: 0;">Aún no hay puntajes registrados</p>
+            <p style="color: var(--muted); font-size: 0.9rem;">¡Sé el primero en completar un desafío!</p>
+        </div>
     }
     else
     {
-        <div class="card mt-12">
+        <div class="card">
             <table class="table">
                 <thead>
                     <tr>
-                        <th>#</th>
-                        <th>Usuario</th>
-                        <th>Puntaje</th>
-                        <th>Fecha y hora</th>
+                        <th style="width: 60px;">Pos.</th>
+                        <th>Jugador</th>
+                        <th>Puntos</th>
+                        <th>Fecha</th>
                     </tr>
                 </thead>
                 <tbody>
                 @for (int i = 0; i < Model.Count; i++)
                 {
                     var item = Model[i];
+                    var medal = i == 0 ? "🥇" : i == 1 ? "🥈" : i == 2 ? "🥉" : "";
                     <tr>
-                        <td>@(i + 1)</td>
-                        <td>@item.Username</td>
-                        <td>@item.Puntaje</td>
-                        <td>@item.FechaHora.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td style="font-weight: 700;">
+                            @if (!string.IsNullOrEmpty(medal))
+                            {
+                                <span style="font-size: 1.2rem;">@medal</span>
+                            }
+                            else
+                            {
+                                @(i + 1)
+                            }
+                        </td>
+                        <td style="font-weight: 600;">@item.Username</td>
+                        <td style="color: var(--primary); font-weight: 700;">@item.Puntaje</td>
+                        <td style="color: var(--muted); font-size: 0.9rem;">@item.FechaHora.ToString("dd/MM/yyyy HH:mm")</td>
                     </tr>
                 }
                 </tbody>
@@ -38,9 +56,7 @@
         </div>
     }
 
-    <form action='@Url.Action("ConfigurarJuego", "Home")' method="get" enctype="multipart/form-data" class="mt-16">
-        <button type="submit" class="btn btn-primary">Volver a jugar</button>
-    </form>
-</div>
-
-
+    <div style="text-align: center; margin-top: 28px;">
+        <a href="@Url.Action("ConfigurarJuego", "Home")" class="btn btn-primary">🎮 Jugar Ahora</a>
+    </div>
+</section>

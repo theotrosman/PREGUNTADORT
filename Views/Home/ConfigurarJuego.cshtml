@@ -1,63 +1,67 @@
 @{
-    ViewData["Title"] = "Configurar Juego";
+    ViewData["Title"] = "Nueva Partida";
 }
 
-<div data-view="configurar" class="fade-in">
-    <h1 class="title">PreguntadORT</h1>
-    <p class="subtitle">Por Lior T. y Santiago D.</p>
+<section class="fade-in">
+    <div style="text-align: center; margin-bottom: 24px;">
+        <h1 class="title">Nueva Partida</h1>
+        <p class="subtitle">Configurá tu desafío</p>
+    </div>
+
     @if (TempData["Error"] != null)
     {
-        <div class="card" style="background: rgba(255,90,122,.08); border-color: rgba(255,90,122,.35); color: var(--text); margin-top: 8px;">
-            @TempData["Error"]
+        <div class="card" style="background: rgba(255,107,107,.12); border-color: rgba(255,107,107,.4); margin-bottom: 16px; text-align: center;">
+            <span style="color: var(--danger); font-weight: 600;">⚠️ @TempData["Error"]</span>
         </div>
     }
-</div>
 
-<form asp-action="Comenzar" asp-controller="Home" method="post" novalidate class="card fade-in" style="margin-top: 12px;">
-    <div class="row">
-        <div>
-            <label for="username">Nombre de usuario</label>
-            <input type="text" id="username" name="username" required/>
+    <form asp-action="Comenzar" asp-controller="Home" method="post" novalidate>
+        <div class="card" style="margin-bottom: 16px;">
+            <h3 style="color: var(--primary); margin-bottom: 12px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;">Identificación</h3>
+            <label for="username" style="color: var(--text);">¿Cómo te llamás?</label>
+            <input type="text" id="username" name="username" placeholder="Ingresá tu nombre..." required/>
         </div>
-    </div>
 
-    <div class="row cols-2" style="margin-top: 12px;">
-        <div class="card">
-            <h3 class="pill">Dificultad</h3>
-            <div class="row">
-                <label class="option" for="difTodas">
-                    <input type="radio" id="difTodas" name="dificultad" value="-1" checked />
-                    Todas
-                </label>
-                @foreach (var d in ViewBag.Dificultades)
-                {
-                    <label class="option" for="dif_@d.IDDificultad">
-                        <input type="radio" id="dif_@d.IDDificultad" name="dificultad" value="@d.IDDificultad" />
-                        @d.Nombre
+        <div class="row cols-2">
+            <div class="card">
+                <h3 style="color: var(--secondary); margin-bottom: 16px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;">Nivel</h3>
+                <div style="display: flex; flex-direction: column; gap: 10px;">
+                    <label class="option" for="difTodas">
+                        <input type="radio" id="difTodas" name="dificultad" value="-1" checked />
+                        Todos los niveles
                     </label>
-                }
+                    @foreach (var d in ViewBag.Dificultades)
+                    {
+                        <label class="option" for="dif_@d.IDDificultad">
+                            <input type="radio" id="dif_@d.IDDificultad" name="dificultad" value="@d.IDDificultad" />
+                            @d.Nombre
+                        </label>
+                    }
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 style="color: var(--info); margin-bottom: 16px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;">Tema</h3>
+                <div style="display: flex; flex-direction: column; gap: 10px;">
+                    <label class="option" for="catTodas">
+                        <input type="radio" id="catTodas" name="categoria" value="-1" checked />
+                        Todos los temas
+                    </label>
+                    @foreach (var c in ViewBag.Categorias)
+                    {
+                        <label class="option" for="cat_@c.IDCategoria">
+                            <input type="radio" id="cat_@c.IDCategoria" name="categoria" value="@c.IDCategoria" />
+                            @c.Nombre
+                        </label>
+                    }
+                </div>
             </div>
         </div>
 
-        <div class="card">
-            <h3 class="pill">Categoría</h3>
-            <div class="row">
-                <label class="option" for="catTodas">
-                    <input type="radio" id="catTodas" name="categoria" value="-1" checked />
-                    Todas
-                </label>
-                @foreach (var c in ViewBag.Categorias)
-                {
-                    <label class="option" for="cat_@c.IDCategoria">
-                        <input type="radio" id="cat_@c.IDCategoria" name="categoria" value="@c.IDCategoria" />
-                        @c.Nombre
-                    </label>
-                }
-            </div>
+        <div style="text-align: center; margin-top: 24px;">
+            <button type="submit" class="btn btn-primary pop" style="padding: 16px 40px; font-size: 1.1rem;">
+                🚀 Iniciar Desafío
+            </button>
         </div>
-    </div>
-
-    <div style="margin-top: 16px;">
-        <button type="submit" class="btn btn-primary pop">Comenzar Juego</button>
-    </div>
-</form>
+    </form>
+</section>

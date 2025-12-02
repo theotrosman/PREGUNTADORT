@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("TP08_Tanel_Dobrovitzky")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+de32e3290a20a7d12271d7cdf565468527a0042b")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f4ab07f3483fa4ae45941b48e460cbc66729cbb8")]
 [assembly: System.Reflection.AssemblyProductAttribute("TP08_Tanel_Dobrovitzky")]
 [assembly: System.Reflection.AssemblyTitleAttribute("TP08_Tanel_Dobrovitzky")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

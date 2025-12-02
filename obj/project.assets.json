@@ -1631,19 +1631,24 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\usuario\\.nuget\\packages\\": {}
+    "C:\\Users\\49092919\\.nuget\\packages\\": {},
+    "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\usuario\\TP08P_Tanel_Dobrovitzky\\TP08_Tanel_Dobrovitzky.csproj",
+      "projectUniqueName": "C:\\Users\\49092919\\TP08P_Tanel_Dobrovitzky\\TP08_Tanel_Dobrovitzky.csproj",
       "projectName": "TP08_Tanel_Dobrovitzky",
-      "projectPath": "C:\\Users\\usuario\\TP08P_Tanel_Dobrovitzky\\TP08_Tanel_Dobrovitzky.csproj",
-      "packagesPath": "C:\\Users\\usuario\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\usuario\\TP08P_Tanel_Dobrovitzky\\obj\\",
+      "projectPath": "C:\\Users\\49092919\\TP08P_Tanel_Dobrovitzky\\TP08_Tanel_Dobrovitzky.csproj",
+      "packagesPath": "C:\\Users\\49092919\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\49092919\\TP08P_Tanel_Dobrovitzky\\obj\\",
       "projectStyle": "PackageReference",
+      "fallbackFolders": [
+        "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+      ],
       "configFilePaths": [
-        "C:\\Users\\usuario\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\49092919\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
       "originalTargetFrameworks": [
@@ -1702,7 +1707,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.204/PortableRuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.206/PortableRuntimeIdentifierGraph.json"
       }
     }
   }

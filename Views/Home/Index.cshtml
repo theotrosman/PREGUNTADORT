@@ -2,10 +2,15 @@
     ViewData["Title"] = "Inicio";
 }
 
-<div>
-    <h1>PreguntadORT</h1>
-    <p>Por Lior T. y Santiago D.</p>
-    <form action='@Url.Action("HighScores", "Home")' method="get" enctype="multipart/form-data" class="mt-16">
-        <button type="submit" class="btn btn-primary">Ver Mejores Puntajes</button>
-    </form>
-</div>
+<section class="fade-in" style="text-align: center; padding: 40px 0;">
+    <div class="card" style="max-width: 500px; margin: 0 auto;">
+        <h1 class="title" style="margin-bottom: 8px;">QuizMaster</h1>
+        <p class="subtitle" style="font-size: 1.1rem;">El desafío de conocimiento definitivo</p>
+        <p style="color: var(--muted); margin: 20px 0; font-size: 0.9rem;">Desarrollado por Trosman & Calviño</p>
+        
+        <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 24px;">
+            <a href="@Url.Action("ConfigurarJuego", "Home")" class="btn btn-primary">Comenzar Partida</a>
+            <a href="@Url.Action("HighScores", "Home")" class="btn" style="background: linear-gradient(135deg, var(--surface-2), var(--surface)); color: var(--text); border: 1px solid rgba(0,214,143,.3);">Ranking Global</a>
+        </div>
+    </div>
+</section>
